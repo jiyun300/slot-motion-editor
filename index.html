@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slot Factory</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="topbar__brand">
+          <div class="toolbar__title">Slot Factory</div>
+          <div class="toolbar__subtitle">Slot Motion Editor</div>
+        </div>
+
+        <div class="topbar__actions">
+          <button id="export-video" type="button" class="btn btn--accent btn--export">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export Video
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="panel sidebar sidebar--left" aria-label="Library">
+
+          <section class="control-group">
+            <div class="control-group__header">
+              <span class="step-badge">1</span>
+              <div>
+                <h3 class="control-group__title">Upload Symbols</h3>
+                <p class="control-group__desc">Add the images you want on the reels</p>
+              </div>
+            </div>
+
+            <label class="upload-area" for="symbol-images">
+              <input id="symbol-images" type="file" accept="image/*" multiple />
+              <div class="upload-area__content">
+                <svg class="upload-area__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <span class="upload-area__text">Click or drag images here</span>
+                <span class="upload-area__hint">PNG, JPG, WebP</span>
+              </div>
+            </label>
+
+            <div class="asset-symbol-actions">
+              <span id="symbol-count-label">Using symbol set</span>
+              <button id="symbols-clear" type="button" class="btn btn--small btn--ghost">Clear All</button>
+            </div>
+
+            <div id="symbol-list" class="asset-symbol-list asset-symbol-list--grid"></div>
+          </section>
+
+          <section class="control-group">
+            <div class="control-group__header">
+              <span class="step-badge">2</span>
+              <div>
+                <h3 class="control-group__title">Choose Pattern</h3>
+                <p class="control-group__desc">How symbols land on the reels</p>
+              </div>
+            </div>
+
+            <div id="pattern-cards" class="pattern-cards">
+              <button type="button" class="pattern-card pattern-card--active" data-pattern="v">
+                <svg class="pattern-card__icon" viewBox="0 0 50 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="5" cy="8" r="3"/><circle cx="15" cy="20" r="3"/><circle cx="25" cy="32" r="3"/><circle cx="35" cy="20" r="3"/><circle cx="45" cy="8" r="3"/>
+                  <polyline points="5,8 15,20 25,32 35,20 45,8" stroke-width="1.5" opacity="0.3"/>
+                </svg>
+                <span class="pattern-card__label">V</span>
+              </button>
+              <button type="button" class="pattern-card" data-pattern="invertedV">
+                <svg class="pattern-card__icon" viewBox="0 0 50 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="5" cy="32" r="3"/><circle cx="15" cy="20" r="3"/><circle cx="25" cy="8" r="3"/><circle cx="35" cy="20" r="3"/><circle cx="45" cy="32" r="3"/>
+                  <polyline points="5,32 15,20 25,8 35,20 45,32" stroke-width="1.5" opacity="0.3"/>
+                </svg>
+                <span class="pattern-card__label">Inverted V</span>
+              </button>
+              <button type="button" class="pattern-card" data-pattern="horizontal">
+                <svg class="pattern-card__icon" viewBox="0 0 50 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="5" cy="20" r="3"/><circle cx="15" cy="20" r="3"/><circle cx="25" cy="20" r="3"/><circle cx="35" cy="20" r="3"/><circle cx="45" cy="20" r="3"/>
+                  <line x1="5" y1="20" x2="45" y2="20" stroke-width="1.5" opacity="0.3"/>
+                </svg>
+                <span class="pattern-card__label">Horizontal</span>
+              </button>
+              <button type="button" class="pattern-card" data-pattern="w">
+                <svg class="pattern-card__icon" viewBox="0 0 50 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="5" cy="20" r="3"/><circle cx="15" cy="32" r="3"/><circle cx="25" cy="20" r="3"/><circle cx="35" cy="32" r="3"/><circle cx="45" cy="20" r="3"/>
+                  <polyline points="5,20 15,32 25,20 35,32 45,20" stroke-width="1.5" opacity="0.3"/>
+                </svg>
+                <span class="pattern-card__label">W</span>
+              </button>
+              <button type="button" class="pattern-card" data-pattern="checker">
+                <svg class="pattern-card__icon" viewBox="0 0 50 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="5" width="8" height="8" rx="1.5" fill="currentColor" opacity="0.5"/><rect x="21" y="5" width="8" height="8" rx="1.5" fill="currentColor" opacity="0.5"/><rect x="40" y="5" width="8" height="8" rx="1.5" fill="currentColor" opacity="0.5"/>
+                  <rect x="11.5" y="17" width="8" height="8" rx="1.5" fill="currentColor" opacity="0.5"/><rect x="30.5" y="17" width="8" height="8" rx="1.5" fill="currentColor" opacity="0.5"/>
+                  <rect x="2" y="29" width="8" height="8" rx="1.5" fill="currentColor" opacity="0.5"/><rect x="21" y="29" width="8" height="8" rx="1.5" fill="currentColor" opacity="0.5"/><rect x="40" y="29" width="8" height="8" rx="1.5" fill="currentColor" opacity="0.5"/>
+                </svg>
+                <span class="pattern-card__label">Checker</span>
+              </button>
+            </div>
+
+            <!-- hidden select for JS compatibility -->
+            <select id="pattern-select" class="sr-only" aria-hidden="true">
+              <option value="v">V Landing</option>
+              <option value="invertedV">Inverted V</option>
+              <option value="horizontal">Horizontal</option>
+              <option value="w">W Landing</option>
+              <option value="checker">Checker</option>
+            </select>
+          </section>
+
+          <section class="control-group">
+            <div class="control-group__header">
+              <span class="step-badge">3</span>
+              <div>
+                <h3 class="control-group__title">Configure</h3>
+                <p class="control-group__desc">Fine-tune the composition</p>
+              </div>
+            </div>
+
+            <div class="library-fields">
+              <label class="stack-field" for="canvas-template">
+                <span>Canvas Size</span>
+                <select id="canvas-template" class="control-select" aria-label="Canvas Composition">
+                  <option value="1080x1920">1080 x 1920 (9:16)</option>
+                  <option value="1080x1350">1080 x 1350 (4:5)</option>
+                  <option value="1080x1080">1080 x 1080 (1:1)</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="control-row control-row--library" for="visible-rows">
+              <span>Visible Rows</span>
+              <input id="visible-rows" type="range" min="2" max="6" step="1" value="4" />
+              <input id="visible-rows-num" class="control-number" type="number" min="1" max="20" step="1" value="4" />
+              <span class="control-unit">rows</span>
+            </label>
+          </section>
+
+          <details class="control-group control-group--collapsible">
+            <summary class="control-group__summary">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              Frame Image (Optional)
+            </summary>
+
+            <input id="frame-image" class="asset-input-hidden" type="file" accept="image/*" />
+
+            <div class="asset-frame-preview">
+              <label
+                id="frame-preview"
+                class="asset-frame-preview__media asset-frame-preview__media--interactive"
+                for="frame-image"
+                tabindex="0"
+                aria-label="Choose frame image"
+              >Click to add background frame</label>
+              <div class="asset-frame-preview__meta">
+                <div id="frame-file-label">No frame image</div>
+                <button id="frame-remove" type="button" class="btn btn--small btn--ghost">Remove</button>
+              </div>
+            </div>
+          </details>
+        </aside>
+
+        <section class="editor-workspace" aria-label="Canvas Preview">
+          <section class="panel preview preview--stage">
+            <span id="canvas-template-label" class="sr-only">1080 x 1920</span>
+            <div id="board-wrap" class="board-wrap">
+              <div id="board-stage" class="board-stage">
+                <div class="board-stage__viewport">
+                  <div id="board-composition" class="board-composition">
+                    <div id="board-base-layer" class="board-base-layer" aria-hidden="true">
+                      <div id="board-frame-media" class="board-frame-media"></div>
+                    </div>
+                    <div id="board-scene" class="board-scene">
+                      <div id="reels" class="reels" aria-label="5 reels"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="playback-bar">
+            <div class="sr-only" aria-hidden="true">
+              <span id="timeline-state">Idle</span>
+              <span id="timeline-duration">0.0s</span>
+              <span id="timeline-progress-text">0%</span>
+            </div>
+            <div class="playback-bar__controls">
+              <button id="btn-reset" type="button" class="btn btn--playback" aria-label="Reset">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+              </button>
+              <button id="btn-play" type="button" class="btn btn--play" aria-label="Play">
+                <svg class="play-icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+                <svg class="pause-icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="4" y="3" width="6" height="18" rx="1"/><rect x="14" y="3" width="6" height="18" rx="1"/></svg>
+              </button>
+              <button id="btn-pause" type="button" class="btn btn--playback sr-only" aria-label="Pause">Pause</button>
+            </div>
+            <div class="playback-bar__track">
+              <div class="timeline__bar">
+                <div id="timeline-progress" class="timeline__bar-fill"></div>
+              </div>
+            </div>
+            <span id="export-feedback" class="export-feedback" aria-live="polite"></span>
+          </section>
+        </section>
+
+        <aside class="panel sidebar sidebar--right" aria-label="Inspector">
+          <section class="control-group">
+            <div class="control-group__header">
+              <h3 class="control-group__title">Layout</h3>
+            </div>
+
+            <label class="control-row" for="reel-gap">
+              <span>Reel Gap</span>
+              <input id="reel-gap" type="range" min="-40" max="120" value="10" />
+              <input id="reel-gap-num" class="control-number" type="number" min="-60" max="420" step="1" value="10" />
+              <span class="control-unit">px</span>
+            </label>
+
+            <label class="control-row" for="symbol-scale">
+              <span>Symbol Scale</span>
+              <input id="symbol-scale" type="range" min="0.25" max="2.4" step="0.05" value="1.00" />
+              <input id="symbol-scale-num" class="control-number" type="number" min="0.2" max="4.0" step="0.05" value="1.00" />
+              <span class="control-unit">x</span>
+            </label>
+
+            <label class="control-row" for="row-gap">
+              <span>Row Gap</span>
+              <input id="row-gap" type="range" min="-80" max="160" step="1" value="0" />
+              <input id="row-gap-num" class="control-number" type="number" min="-160" max="240" step="1" value="0" />
+              <span class="control-unit">px</span>
+            </label>
+          </section>
+
+          <details class="control-group control-group--collapsible">
+            <summary class="control-group__summary">Preview Framing</summary>
+
+            <label class="control-row" for="board-scale">
+              <span>Board Scale</span>
+              <input id="board-scale" type="range" min="0.5" max="3.0" step="0.01" value="1.00" />
+              <input id="board-scale-num" class="control-number" type="number" min="0.1" max="8.0" step="0.01" value="1.00" />
+              <span class="control-unit">x</span>
+            </label>
+
+            <label class="control-row" for="board-offset-x">
+              <span>Board X</span>
+              <input id="board-offset-x" type="range" min="-80" max="80" step="1" value="0" />
+              <input id="board-offset-x-num" class="control-number" type="number" min="-500" max="500" step="1" value="0" />
+              <span class="control-unit">px</span>
+            </label>
+
+            <label class="control-row" for="board-offset-y">
+              <span>Board Y</span>
+              <input id="board-offset-y" type="range" min="-80" max="80" step="1" value="0" />
+              <input id="board-offset-y-num" class="control-number" type="number" min="-500" max="500" step="1" value="0" />
+              <span class="control-unit">px</span>
+            </label>
+
+            <label class="control-row" for="reel-group-offset-y">
+              <span>Reel Group Y</span>
+              <input id="reel-group-offset-y" type="range" min="-720" max="720" step="1" value="0" />
+              <input id="reel-group-offset-y-num" class="control-number" type="number" min="-2600" max="2600" step="1" value="0" />
+              <span class="control-unit">px</span>
+            </label>
+
+            <div class="alignment-buttons">
+              <button id="auto-fit-board" type="button" class="btn btn--small">Auto Fit</button>
+              <button id="reset-alignment" type="button" class="btn btn--small">Reset Framing</button>
+            </div>
+          </details>
+
+          <section class="control-group">
+            <div class="control-group__header">
+              <h3 class="control-group__title">Motion</h3>
+            </div>
+
+            <label class="control-row" for="spin-duration">
+              <span>Spin Duration</span>
+              <input id="spin-duration" type="range" min="1200" max="5000" step="100" value="2600" />
+              <input id="spin-duration-num" class="control-number" type="number" min="100" max="20000" step="50" value="2600" />
+              <span class="control-unit">ms</span>
+            </label>
+
+            <label class="control-row" for="burst-start-point">
+              <span>Burst Start</span>
+              <input id="burst-start-point" type="range" min="10" max="90" step="1" value="35" />
+              <input id="burst-start-point-num" class="control-number" type="number" min="0" max="100" step="1" value="35" />
+              <span class="control-unit">%</span>
+            </label>
+
+            <label class="control-row" for="burst-multiplier">
+              <span>Burst Power</span>
+              <input id="burst-multiplier" type="range" min="1.0" max="4.0" step="0.05" value="2.00" />
+              <input id="burst-multiplier-num" class="control-number" type="number" min="0.2" max="10.0" step="0.05" value="2.00" />
+              <span class="control-unit">x</span>
+            </label>
+
+            <label class="control-row" for="bounce-amount">
+              <span>Bounce</span>
+              <input id="bounce-amount" type="range" min="4" max="24" value="12" />
+              <input id="bounce-amount-num" class="control-number" type="number" min="0" max="200" step="1" value="12" />
+              <span class="control-unit">px</span>
+            </label>
+
+            <label class="control-row" for="stop-duration">
+              <span>Stop Duration</span>
+              <input id="stop-duration" type="range" min="120" max="600" step="20" value="260" />
+              <input id="stop-duration-num" class="control-number" type="number" min="0" max="5000" step="20" value="260" />
+              <span class="control-unit">ms</span>
+            </label>
+
+            <label class="control-row" for="settle-duration">
+              <span>Settle Duration</span>
+              <input id="settle-duration" type="range" min="140" max="800" step="20" value="360" />
+              <input id="settle-duration-num" class="control-number" type="number" min="0" max="5000" step="20" value="360" />
+              <span class="control-unit">ms</span>
+            </label>
+          </section>
+
+          <details class="control-group control-group--collapsible">
+            <summary class="control-group__summary">Advanced Motion</summary>
+
+            <label class="control-row" for="start-easing">
+              <span>Start Easing</span>
+              <select id="start-easing" class="control-select">
+                <option value="linear">linear</option>
+                <option value="easeInQuad">easeInQuad</option>
+                <option value="easeInCubic" selected>easeInCubic</option>
+              </select>
+              <span class="control-unit">curve</span>
+            </label>
+
+            <label class="control-row" for="stop-easing">
+              <span>Stop Easing</span>
+              <select id="stop-easing" class="control-select">
+                <option value="linear">linear</option>
+                <option value="easeOutQuad">easeOutQuad</option>
+                <option value="easeOutCubic" selected>easeOutCubic</option>
+                <option value="easeOutSine">easeOutSine</option>
+              </select>
+              <span class="control-unit">curve</span>
+            </label>
+
+            <div class="delay-grid">
+              <div class="delay-grid__head">Reel</div>
+              <div class="delay-grid__head">Start Delay</div>
+              <div class="delay-grid__head">Stop Delay</div>
+
+              <div class="delay-grid__label">1</div>
+              <input id="start-delay-1" type="number" min="0" max="2000" step="20" value="0" />
+              <input id="stop-delay-1" type="number" min="0" max="2000" step="20" value="180" />
+
+              <div class="delay-grid__label">2</div>
+              <input id="start-delay-2" type="number" min="0" max="2000" step="20" value="0" />
+              <input id="stop-delay-2" type="number" min="0" max="2000" step="20" value="300" />
+
+              <div class="delay-grid__label">3</div>
+              <input id="start-delay-3" type="number" min="0" max="2000" step="20" value="0" />
+              <input id="stop-delay-3" type="number" min="0" max="2000" step="20" value="440" />
+
+              <div class="delay-grid__label">4</div>
+              <input id="start-delay-4" type="number" min="0" max="2000" step="20" value="0" />
+              <input id="stop-delay-4" type="number" min="0" max="2000" step="20" value="580" />
+
+              <div class="delay-grid__label">5</div>
+              <input id="start-delay-5" type="number" min="0" max="2000" step="20" value="0" />
+              <input id="stop-delay-5" type="number" min="0" max="2000" step="20" value="760" />
+            </div>
+
+            <div class="alignment-buttons">
+              <button id="reshuffle-ending" type="button" class="btn btn--small">Regenerate Landing Pattern</button>
+            </div>
+          </details>
+
+          <details class="control-group control-group--collapsible">
+            <summary class="control-group__summary">Advanced Alignment</summary>
+
+            <label class="toggle-row" for="debug-guides">
+              <span>Show Alignment Guides</span>
+              <input id="debug-guides" type="checkbox" />
+            </label>
+          </details>
+        </aside>
+      </main>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
